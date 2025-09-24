@@ -1,38 +1,703 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+body {
+    background: linear-gradient(180deg, #022c22 50%, #1e8b57 100%);
+    min-height: 100vh;
+    color: white;
+    background-blend-mode: overlay;
   }
+  *{
+    box-sizing: border-box;
+  }
+  /* App.css */
+  :root {
+    --dark-green: #033c28;
+    --lighter-green: #0b5f42;
+    --accent-green: #1c7d5a;
+    --text-color: #e0f2e9;
+    --placeholder-color: #93bfa8;
+    --border-color: #0e503a;
+  }
+.header {
+    background-color: #033c28;
+    color: white;
+    padding: 1rem 0;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+  .star-button {
+    position: relative;
+    padding: 12px 35px;
+    background: #fec195;
+    font-size: 17px;
+    font-weight: 500;
+    color: #181818;
+    border: 3px solid #fec195;
+    border-radius: 8px;
+    box-shadow: 0 0 0 #fec1958c;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+  }
+  
+  .star-button:hover {
+    background: transparent;
+    color: #fec195;
+    box-shadow: 0 0 25px #fec1958c;
+  }
+  
+  .star-button:focus {
+    outline: none;
+  }
+  
+  .star-1, .star-2, .star-3, .star-4, .star-5, .star-6 {
+    position: absolute;
+    filter: drop-shadow(0 0 0 #fffdef);
+    z-index: -5;
+    transition: all 1s cubic-bezier(0.05, 0.83, 0.43, 0.96);
+  }
+  
+  .star-1 {
+    top: 20%;
+    left: 20%;
+    width: 25px;
+  }
+  
+  .star-2 {
+    top: 45%;
+    left: 45%;
+    width: 15px;
+  }
+  
+  .star-3 {
+    top: 40%;
+    left: 40%;
+    width: 5px;
+  }
+  
+  .star-4 {
+    top: 20%;
+    left: 40%;
+    width: 8px;
+  }
+  
+  .star-5 {
+    top: 25%;
+    left: 45%;
+    width: 15px;
+  }
+  
+  .star-6 {
+    top: 5%;
+    left: 50%;
+    width: 5px;
+  }
+  
+  .star-button:hover .star-1 {
+    top: -80%;
+    left: -30%;
+    width: 25px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .star-button:hover .star-2 {
+    top: -25%;
+    left: 10%;
+    width: 15px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .star-button:hover .star-3 {
+    top: 55%;
+    left: 25%;
+    width: 5px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .star-button:hover .star-4 {
+    top: 30%;
+    left: 80%;
+    width: 8px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .star-button:hover .star-5 {
+    top: 25%;
+    left: 115%;
+    width: 15px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .star-button:hover .star-6 {
+    top: 5%;
+    left: 60%;
+    width: 5px;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+  }
+  
+  .fil0 {
+    fill: #fffdef;
+  }
+  
+
+  .coin-detail{
+    padding-left: 120px;
+    padding-top: 50px;
+  }
+  .time{
+      font-weight: bold;
+  }
+  
+  .coin-image img{
+      margin-top: 60px;
+  }
+  
+  .coin-name{
+      font-weight: bold;
+      font-size: 27px;
+      margin-top: 50px;
+  }
+  .coin-price{
+      font-weight: bold;
+      font-size: 22px;
+      margin-top: 10px;
+  }
+  .coin-profit{
+      margin-top: 10px;
+      margin-left: 7px;
+  }
+  
+  .market-rank{
+      font-weight: bold;
+      font-size: 27px;
+      margin-top: 20px;
+      margin-left: 5px;
+  }
+  
+  .coin-desc p{
+      margin-top: 15px;
+     
+  }
+  
+  .coin-desc {
+      width: 20rem;
+  }
+  .btn button{
+      height: 2rem;
+      background-color: orange;
+      border: none;
+      width: 5rem;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      margin-left: 10px;
+  }
+
+  .coin-detail{
+    display: flex;
+    justify-content: space-evenly;
+  }
+  @media only screen and (max-width: 600px) {
+
+     .coin-detail{
+        display: flex;
+        flex-direction: column;
+        padding-left: 30px;
+     }
+  }
+  .searchbar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+  
+  .search-input {
+    height: 2rem;
+    width: 20rem;
+    padding-left: 1rem;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+  }
+  
+  .error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  
+/*Button for USD AND INR */
+  .btn-money{
+    --clr-font-main: hsla(155, 100%, 10%, 1); /* Dark Green Font */
+--btn-bg-1: hsla(155, 100%, 20%, 1); /* Deep Green */
+--btn-bg-2: hsla(155, 80%, 30%, 1); /* Lighter Green Shade */
+--btn-bg-color: hsla(0, 0%, 100%, 1); /* White */
+--accent-color: hsla(155, 70%, 50%, 1); /* Bright Green for Highlights */
+    --radii: 0.5em;
+    cursor: pointer;
+    padding: 0.9em 1.4em;
+    min-width: 120px;
+    min-height: 44px;
+    font-size: var(--size, 1rem);
+    font-weight: 500;
+    transition: 0.8s;
+    background-size: 280% auto;
+    background-image: linear-gradient(
+      325deg,
+      var(--btn-bg-2) 0%,
+      var(--btn-bg-1) 55%,
+      var(--btn-bg-2) 90%
+    );
+    border: none;
+    border-radius: var(--radii);
+    color: var(--btn-bg-color);
+    box-shadow:
+    0px 0px 20px rgba(0, 128, 85, 0.5), /* Outer Glow */
+    0px 5px 5px -1px rgba(0, 102, 68, 0.25), /* Subtle Shadow */
+    inset 4px 4px 8px rgba(0, 153, 102, 0.5), /* Inner Light Shadow */
+    inset -4px -4px 8px rgba(0, 77, 51, 0.35); /* Inner Dark Shadow */
+  }
+
+  .btn-money{
+    background-position: right top;
+  }
+
+
+  .btn-money:is(:focus,:focus-visible,:active){
+    outline: none;
+    box-shadow:
+      0 0 0 3px var(--btn-bg-color),
+      0 0 0 6px var(--btn-bg-2);
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .btn-donate {
+      transition: linear;
+    }
+  }
+
+
+  /*SEARCH BAR*/
+
+  /* From Uiverse.io by 0xnihilism */ 
+/* Search Input Container */
+.search-input-container {
+  position: relative;
+  width: 100%;
+  max-width: 100px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* Search Input Styles */
+.search-input {
+  width: 20%;
+  height: 60px;
+  padding: 12px;
+  font-size: 18px;
+  font-family: "Courier New", monospace;
+  color: var(--text-color);
+  background-color: var(--dark-green);
+  border: 4px solid var(--border-color);
+  border-radius: 0;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 8px 8px 0 var(--border-color);
 }
 
-.App-link {
-  color: #61dafb;
+.search-input::placeholder {
+  color: var(--placeholder-color);
 }
 
-@keyframes App-logo-spin {
+/* Hover Effect */
+.search-input:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0 var(--border-color);
+}
+
+/* Focus Styles */
+.search-input:focus {
+  background-color: var(--lighter-green);
+  color: var(--text-color);
+  border-color: var(--accent-green);
+}
+
+.search-input:focus::placeholder {
+  color: var(--text-color);
+}
+
+/* Typing Effect */
+@keyframes typing {
   from {
-    transform: rotate(0deg);
+    width: 0;
   }
   to {
+    width: 100%;
+  }
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+  50% {
+    transform: translateX(5px) rotate(5deg);
+  }
+  75% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.search-input:focus {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Glitch Animation */
+@keyframes glitch {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  7% {
+    transform: skew(-0.5deg, -0.9deg);
+    opacity: 0.75;
+  }
+  10% {
+    transform: none;
+    opacity: 1;
+  }
+  30% {
+    transform: skew(0.8deg, -0.1deg);
+    opacity: 0.75;
+  }
+  55% {
+    transform: skew(-1deg, 0.2deg);
+    opacity: 0.75;
+  }
+  75% {
+    transform: skew(0.4deg, 1deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.search-input:not(:placeholder-shown) {
+  animation: glitch 1s linear infinite;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 0px 0px 0 var(--text-color);
+}
+
+/* Caret Blinking Animation */
+.search-container::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-color);
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Focused Caret Color */
+.search-input:focus + .search-container::after {
+  color: var(--text-color);
+}
+
+
+
+/* Coin Detail Container */
+.coin-detail {
+  top: 44px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--light-green);
+  border-radius: var(--border-radius);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  max-width: 1000px;
+  margin: 20px auto;
+}
+
+/* Coin Info Section */
+.coin-info {
+  flex: 1;
+  max-width: 400px;
+}
+
+/* Coin Chart Section */
+.coin-chart {
+  flex: 2;
+  max-width: 600px;
+}
+
+/* Button Group */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.btn-money {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--primary-green);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-money:hover {
+  background-color: var(--dark-green);
+  transform: translateY(-2px);
+}
+
+/* Time Updated */
+.time {
+  font-size: 12px;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+/* Coin Image */
+.coin-image img {
+  height: 120px;
+  width: auto;
+  border-radius: var(--border-radius);
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+/* Coin Name */
+.coin-name {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+/* Coin Price */
+.coin-price {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 15px;
+}
+
+/* Coin Profit */
+.coin-profit {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-color);
+  margin-bottom: 15px;
+}
+
+.coin-profit svg {
+  margin-right: 5px;
+}
+
+/* Market Rank */
+.market-rank {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  color: var(--accent-color);
+  margin-bottom: 15px;
+}
+
+.market-rank svg {
+  margin-right: 5px;
+}
+
+/* Coin Description */
+.coin-desc {
+  font-size: 14px;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .coin-detail {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .coin-info,
+  .coin-chart {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn-money {
+    padding: 8px 15px;
+    font-size: 12px;
+  }
+
+  .coin-name {
+    font-size: 22px;
+  }
+
+  .coin-price {
+    font-size: 18px;
+  }
+}
+
+
+/* Last Updated Time Badge */
+.coin-updated-time {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e8f5e9; /* Light green background */
+  color: #388e3c; /* Dark green text */
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  gap: 8px;
+}
+
+.time-icon {
+  font-size: 18px;
+  color: #4caf50;
+}
+
+.time-text {
+  white-space: nowrap;
+}
+
+
+
+
+/* Pagination Styles */
+.pagination-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pagination-info {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+  margin-left: 36px;
+  margin-top: 61px;
+}
+
+
+.coin-container{
+  position: relative;
+  bottom: 60px;
+}
+
+/* Center the loader in the middle of the page */
+.page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: 25px 25px 75px rgba(0, 0, 0, 0.55);
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.loader::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  background: transparent;
+  border: 1px dashed #444;
+  border-radius: 50%;
+  box-shadow: inset -5px -5px 25px rgba(0, 0, 0, 0.25),
+    inset 5px 5px 35px rgba(0, 0, 0, 0.25);
+}
+
+.loader::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px dashed #444;
+  box-shadow: inset -5px -5px 25px rgba(0, 0, 0, 0.25),
+    inset 5px 5px 35px rgba(0, 0, 0, 0.25);
+}
+
+.loader span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  background: transparent;
+  transform-origin: top left;
+  animation: radar81 2s linear infinite;
+  border-top: 1px dashed #fff;
+}
+
+.loader span::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: seagreen;
+  transform-origin: top left;
+  transform: rotate(-55deg);
+  filter: blur(30px) drop-shadow(20px 20px 20px seagreen);
+}
+
+@keyframes radar81 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
     transform: rotate(360deg);
   }
 }
